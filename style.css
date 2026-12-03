@@ -1,0 +1,240 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    background: #e4002b;
+    color: #333;
+    position: relative;
+}
+
+/* ФОН ФЛАГА */
+body::before {
+    content: "";
+    position: fixed;
+    width: 340px;
+    height: 340px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #ffda44 0 25%,
+            transparent 26%
+        ),
+        repeating-conic-gradient(
+            from 0deg,
+            #ffda44 0deg 4deg,
+            transparent 4deg 9deg
+        );
+}
+
+/* ТҮНДҮК */
+body::after {
+    content: "";
+    position: fixed;
+    width: 115px;
+    height: 115px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            circle,
+            #e4002b 0 12%,
+            #ffda44 13% 20%,
+            #e4002b 21% 27%,
+            #ffda44 28% 35%,
+            #e4002b 36% 43%,
+            #ffda44 44% 100%
+        );
+}
+
+/* ШАПКА */
+header {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 35px 15px;
+    background: rgba(150, 0, 25, 0.55);
+    color: white;
+    border-bottom: 3px solid #ffda44;
+}
+
+header h1 {
+    font-size: 35px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #ffe9a6;
+    font-size: 16px;
+}
+
+/* ОСНОВНОЙ БЛОК */
+.container {
+    position: relative;
+    z-index: 1;
+    width: 90%;
+    max-width: 1000px;
+    margin: 40px auto;
+}
+
+/* КАРТОЧКИ */
+.card {
+    background: rgba(255, 255, 255, 0.96);
+    padding: 30px;
+    margin-bottom: 25px;
+    border-radius: 16px;
+    border: 2px solid #e8c15b;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+.card h2 {
+    color: #b00020;
+    margin-bottom: 22px;
+    font-size: 25px;
+}
+
+/* ПОЛЯ */
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+input,
+select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 20px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 16px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #d5a52c;
+    box-shadow: 0 0 5px rgba(213,165,44,0.4);
+}
+
+/* КНОПКИ */
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 8px;
+    background: #c90025;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #a0001e;
+}
+
+/* РЕЗУЛЬТАТ */
+.result {
+    margin-top: 20px;
+    padding: 22px;
+    border-radius: 10px;
+    background: #fff3cf;
+    border: 2px solid #e3b83f;
+    text-align: center;
+    color: #7d0015;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+/* ТАБЛИЦА */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #b00020;
+    color: white;
+    padding: 15px;
+    text-align: left;
+}
+
+td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+    background: #fff3d1;
+}
+
+/* ПОДВАЛ */
+footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 25px;
+    background: rgba(100, 0, 15, 0.7);
+    color: white;
+    border-top: 2px solid #ffda44;
+    margin-top: 40px;
+}
+
+/* ТЕЛЕФОН */
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 25px;
+    }
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .card {
+        padding: 20px;
+    }
+
+    .card h2 {
+        font-size: 21px;
+    }
+
+    body::before {
+        width: 260px;
+        height: 260px;
+    }
+
+    body::after {
+        width: 90px;
+        height: 90px;
+    }
+
+    .result {
+        font-size: 19px;
+    }
+
+    th, td {
+        padding: 9px;
+        font-size: 13px;
+    }
+}
